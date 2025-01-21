@@ -1,10 +1,10 @@
 import React from 'react'
 
-const CommonButton = ({ action = () => { }, disabled = false, text = 'Ingrese un contenido para el boton', className = '', type = 'button' }) => {
-
+const CommonButton = ({ content = 'Ingrese un contenido para el boton', testid = '', type = 'button', action = () => { }, disabled = false, primary = false }) => {
+  //if primary = true ? 'El boton sera blanco con hover negro' : 'El boton sera negro con hover blanco'
   return (
-    <button type={type} disabled={disabled} onClick={action} className={`transition-all duration-500 flex justify-center items-center text-sm py-3 px-5 font-semibold rounded-xl hover:scale-110  ${disabled && 'animate-pulse'} ${className}`}>
-      {text}
+    <button type={type} data-test-id={testid} disabled={disabled} onClick={action} className={`${primary ? 'ring-0 bg-primary text-white' : 'bg-white text-black shadow shadow-gray-400'} transition-all duration-300 text-sm font-semibold py-3 px-6 hover:scale-105 rounded-sm`}>
+      {content}
     </button>
   )
 }

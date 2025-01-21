@@ -2,7 +2,6 @@
 //Common
 import CommonButton from "./common/CommonButton"
 import CommonInput from "./common/CommonInput"
-import CommonModal from "./common/CommonModal"
 
 //FeddBacks
 import ErrorComponent from "./feedBacks/ErrorComponent"
@@ -10,10 +9,13 @@ import ErrorComponent from "./feedBacks/ErrorComponent"
 //ui
 import WppCircle from "./ui/WppCircle"
 
+//Cards
+import AttendenceCard from "./Cards/AttendenceCard"
+
 export {
     CommonButton,
     CommonInput,
-    CommonModal,
     ErrorComponent,
-    WppCircle
+    WppCircle,
+    AttendenceCard
 }

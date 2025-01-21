@@ -2,6 +2,8 @@
 export const attendanceCards = [
   {
     company: 'Sancor',
+    companyAlt : 'Sancor',
+    link : 'https://www.sancorseguros.com.ar/',
     companyImg: 'https://natalfwk.gruposancorseguros.com/nf-institucional/3.0.1/doc/imgs/logo.svg',
     data: [
       {
@@ -43,7 +45,9 @@ export const attendanceCards = [
   //   ],
   // },
   {
-    company: 'Allianz',
+    company: 'La Holando',
+    companyAlt : 'La Holando',
+    link : 'https://www.laholando.com/',
     companyImg: '/logos/laHolando-con-fondo.jpg',
     data: [
       {
@@ -65,6 +69,8 @@ export const attendanceCards = [
   },
   {
     company: 'Prevencion Art',
+    link :  'https://www.prevencionart.com.ar/',
+    companyAlt : 'Prevencion',
     companyImg: 'https://www.prevencionart.com.ar/resources/ART_color.svg',
     data: [
       {
@@ -122,12 +128,10 @@ export const contactInputs = [
     name: 'user_name',
     title: 'Nombre completo',
     titleColor: 'text-white',
-    placeHolder: 'Escribe tu nombre completo',
-    type: 'text',
+    placeHolder: 'Escribe tu nombre',
     minlength: '1',
     maxlength: '30',
     required: true,
-    value: '',
     width: 'w-full',
     titleColor: 'text-white',
   },
@@ -138,14 +142,12 @@ export const contactInputs = [
     placeHolder: 'example@email.com...',
     type: 'email',
     minlength: '8',
-    maxlength: '40',
+    maxlength: '48',
     required: true,
-    value: '',
     width: 'w-full',
     titleColor: 'text-white',
   },
 ]
-
 //GENERAL
 export const desktop_navLinks = [
   {

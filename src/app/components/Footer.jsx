@@ -5,7 +5,7 @@ import { WppCircle } from "@/components"
 const Footer = () => {
 
   const cssClasses = {
-    titles: 'text-xxs xl:text-sm text-gray-300 font-medium ',
+    titles: 'text-xxs lg:text-xs 2xl:text-sm text-gray-300 font-medium ',
     descriptiontexts: 'text-xxs xl:text-sm font-medium'
   }
 
@@ -15,7 +15,7 @@ const Footer = () => {
         <section className='w-full h-100 md:h-40 flex flex-row flex-wrap justify-between md:justify-around items-start bg-[#0B0814] p-6' >
           <article className='w-auto h-auto flex justify-center items-center'>
             <WppCircle />
-            <h3 className=' text-xxxs md:text-xxs font-semibold ml-2'>HABLA CON NOSOTROS</h3>
+            <h3 className=' text-xxxs xl:text-xxs font-semibold ml-2'>HABLA CON NOSOTROS</h3>
           </article>
           <article className=' w-auto h-auto flex flex-col justify-start'>
             <h4 className={`${cssClasses.titles}`}>CONTACTO</h4>
