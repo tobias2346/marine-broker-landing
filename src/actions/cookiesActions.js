@@ -9,20 +9,27 @@ export async function deleteCookie(cookieName) {
   (await cookies()).delete(cookieName)
 }
 
-export async function createCookie(name, value) {
+export async function createCookie(name, value, expires = 1) {
+
+  const date = new Date();
+  date.setDate(date.getDate() + expires); 
+
   const cookieStore = await cookies()
   cookieStore.set({
     name,
     value,
     httpOnly: true,
     path: '/',
-    secure: true
+    secure: true,
+    expires : date
   })
 }
 // This action check that the user is authenticated and valid.
 export async function getCookie(name) {
   // It checks for the existence of the token in the cookies.
-  const cookie = cookies().get(name)?.value
+  const cookieStore = await cookies()
+
+  const cookie = cookieStore.get(name)?.value
   if (cookie) {
       return { cookie , success: true }
   } else {

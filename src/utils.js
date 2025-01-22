@@ -153,7 +153,7 @@ export const desktop_navLinks = [
   {
     title: 'Útiles',
     scroll: '#attendance',
-    offset: 200
+    offset: 150
   },
   {
     title: 'Contacto',

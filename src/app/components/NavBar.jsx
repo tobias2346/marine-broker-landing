@@ -5,10 +5,6 @@ import Link from 'next/link';
 import { MobileDrawer } from '@/app';
 import { desktop_navLinks } from '@/utils';
 
-const cssClasses = {
-  navLinks: 'md:text-xs xl:text-base font-semibold rounded hover:scale-110 hover:text-primary transition-all duration-300'
-}
-
 //This component renders the app nav bar. 
 //In desktop version, the component have navigation and authentication.
 //In mobile versions, the component have authentication and a button to render a drawer
@@ -42,10 +38,10 @@ const NavBar = () => {
           alt='Logo'
         />
         <nav className='flex justify-around items-center gap-x-6 '>
-          <Link href='/' className={cssClasses.navLinks}>Home</Link>
+          <Link href='/' className='md:text-xs xl:text-base font-semibold rounded hover:scale-110 hover:text-primary transition-all duration-300'>Home</Link>
           {
             desktop_navLinks.map(item => (
-              <button key={item.title} className={cssClasses.navLinks} onClick={(e) => { handleScroll(e, item.scroll, item.offset) }}>{item.title}</button>
+              <button key={item.title} className='md:text-xs xl:text-base font-semibold rounded hover:scale-110 hover:text-primary transition-all duration-300' onClick={(e) => { handleScroll(e, item.scroll, item.offset) }}>{item.title}</button>
             ))
           }
         </nav>
