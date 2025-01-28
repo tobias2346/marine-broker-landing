@@ -1,3 +1,4 @@
+'use client'
 import Image from 'next/image'
 import React from 'react'
 import Link from 'next/link';
@@ -12,7 +13,7 @@ const AttendenceCard = ({ company, companyAlt, link, companyImg, data }) => {
           alt={companyAlt}
           width={20}
           height={100}
-          className='w-1/2'
+          className='w-1/2 h-auto'
         />
       </div>
       <div className='w-full flex flex-col h-3/6 gap-y-3'>
@@ -20,7 +21,7 @@ const AttendenceCard = ({ company, companyAlt, link, companyImg, data }) => {
           data.map(element =>
             <div className='flex flex-col items-center w-full h-auto font-medium' key={element.subtitle}>
               <h3 className='text-xxs lg:text-xs 2xl:text-sm'>{element.title}</h3>
-              <a className='text-sm lg:text-base 2xl:text-lg font-semibold'>{element.subtitle}</a>
+              <h6 className='text-sm lg:text-base 2xl:text-lg font-semibold'>{element.subtitle}</h6>
             </div>
           )
         }

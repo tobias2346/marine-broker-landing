@@ -42,10 +42,10 @@ const Footer = () => {
               height={100}
               alt='Logo marine brokers'
             />
-            <h1 className='ml-4 text-[0.60rem] font-medium '>2024 Todos los derechos reservados.</h1>
+            <h2 className='ml-4 text-[0.60rem] font-medium '>2024 Todos los derechos reservados.</h2>
           </article>
           <article className='w-full md:w-1/2 h-1/2 md:h-auto flex flex-row justify-center items-center  font-medium  text-xxxs'>
-            <h1 className='mx-1 text-gray-300 '>Desarrollado por | </h1>
+            <h3 className='mx-1 text-gray-300 '>Desarrollado por | </h3>
             <a target="blank" className='mx-1 underline underline-offset-4 decoration-primary ' href="https://www.linkedin.com/in/tobias-belfiore-26baa8271/">Tobias Belfiore</a>
             <p className='mx-1 text-gray-300'>y</p>
             <div className='mx-1 underline underline-offset-4 decoration-primary' href="https://www.linkedin.com/in/tobias-belfiore-26baa8271/">Fernando Mancini</div>

@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 
 const CommonButton = ({ content = 'Ingrese un contenido para el boton', testid = '', type = 'button', action = () => { }, disabled = false, primary = false }) => {

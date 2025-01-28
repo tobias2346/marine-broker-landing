@@ -5,7 +5,15 @@ import { CommonButton } from '@/components'
 
 //This section contains an "About Us" section.
 const About = () => {
-  
+
+  const handleScroll = (e) => {
+    e.preventDefault();
+    const element = document.querySelector('#contact');
+    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+    const offsetPosition = elementPosition;
+    window.scrollTo({ top: offsetPosition, behavior: 'smooth', });
+  };
+
   return (
     <main className=' w-11/12 2xl:w-5/6 h-screen md:h-[80vh] flex flex-col md:flex-row justify-around items-center relative bg-white rounded-lg gap-y-4 md:gap-0' id='about'>
       <section className='w-full md:w-2/5 h-2/3 flex flex-col gap-y-3'>
@@ -25,7 +33,7 @@ const About = () => {
             En un entorno de constante evolución, nuestra misión es proporcionar una gestión eficiente del riesgo, con soluciones diseñadas a la medida de sus necesidades, siempre con la seriedad y profesionalismo que nos caracteriza. Confiamos en que nuestra experiencia será su mejor aliado en la protección de su negocio. */}
         </p>
         <div>
-          <CommonButton type='button' content='Contactanos' primary />
+          <CommonButton action={handleScroll} type='button' content='Contactanos' primary />
         </div>
       </section>
       <section className='w-full md:w-2/5 h-2/3 relative'>
