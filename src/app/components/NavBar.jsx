@@ -21,7 +21,7 @@ export default function NavBar() {
       />
       <nav className='flex items-center gap-x-6 w-auto'>
         <NavLinks />
-        <Link href='https:///app.marinebroker.com.ar/login' className='border-b-2 border-primary text-primary flex justify-center items-center md:text-sm xl:text-lg font-semibold hover:scale-110 transition-all duration-300'>Ingresar</Link>
+        <Link href='https://app.marinebroker.com.ar/auth/login' className='border-b-2 border-primary text-primary flex justify-center items-center md:text-sm xl:text-lg font-semibold hover:scale-110 transition-all duration-300'>Ingresar</Link>
       </nav>
     </section>
   )
