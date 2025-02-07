@@ -1,5 +1,5 @@
 //Common
-import CommonButton from "./common/CommonButton"
+import CustomButton from "./common/CustomButton"
 import CommonInput from "./common/CommonInput"
 
 //ui
@@ -9,7 +9,7 @@ import WppCircle from "./ui/WppCircle"
 import AttendenceCard from "./Cards/AttendenceCard"
 
 export {
-    CommonButton,
+    CustomButton,
     CommonInput,
     WppCircle,
     AttendenceCard

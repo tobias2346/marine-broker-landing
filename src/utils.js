@@ -127,29 +127,25 @@ export const contactInputs = [
   {
     name: 'user_name',
     title: 'Nombre completo',
-    titleColor: 'text-white',
     placeHolder: 'Escribe tu nombre',
     minlength: '1',
     maxlength: '30',
     required: true,
     width: 'w-full',
-    titleColor: 'text-white',
   },
   {
     name: 'user_email',
     title: 'Email',
-    titleColor: 'text-white',
     placeHolder: 'example@email.com...',
     type: 'email',
     minlength: '8',
     maxlength: '48',
     required: true,
     width: 'w-full',
-    titleColor: 'text-white',
   },
 ]
 //GENERAL
-export const desktop_navLinks = [
+export const navLinks = [
   {
     title: 'Útiles',
     scroll: '#attendance',
@@ -167,21 +163,14 @@ export const desktop_navLinks = [
   }
 ]
 
-//GENERAL
-export const mobile_navLinks = [
-  {
-    title: 'Útiles',
-    scroll: '#attendance',
-    offset: 0
-  },
-  {
-    title: 'Contacto',
-    scroll: '#contact',
-    offset: 0
-  },
-  {
-    title: 'Nosotros',
-    scroll: '#about',
-    offset: 0
-  }
-]
+export const buttonsTypes = {
+  primary: "border-primary bg-primary text-white active:bg-primary",
+  primaryLight: "border-purple-200 bg-purple-100 text-primary hover:bg-purple-200 active:bg-purple-200",
+  secondary: "border-secondary bg-secondary text-black hover:bg-secondary active:bg-secondary",
+  secondaryLight: "border-yellow-200 bg-yellow-100 text-yellow-900 hover:bg-yellow-200 active:bg-yellow-100",
+  light: "border-gray-100 bg-white text-gray-800 hover:bg-gray-100 active:bg-gray-100",
+  dark: "border-black bg-black text-gray-200 hover:bg-gray-950 active:bg-black-500",
+  success: "border-green-200 bg-green-100 text-green-800 hover:bg-green-200 active:bg-green-200",
+  error: "border-red-200 bg-red-100 text-red-800 hover:bg-red-200 active:bg-red-200",
+  disabled: "border-gray-200 bg-gray-200 text-gray-600",
+}

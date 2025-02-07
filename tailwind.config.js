@@ -29,13 +29,8 @@ module.exports = {
       },
       colors : {
         'primary' : '#481AA1',
-        'secondary' : '#000000',
-        'third' : '#FFFFFF',
-        'mb-gray' : '#2F2F2F'
-      },
-      fontSize : {
-        'xxs' : '0.70rem',
-        'xxxs' : '0.60rem'
+        'secondary' : '#F7D317',
+        'third' : '#000'
       },
       screens: {
         '3xl': '1800px'

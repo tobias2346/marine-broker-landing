@@ -2,6 +2,7 @@ import Image from 'next/image';
 import React from 'react'
 import Link from 'next/link';
 import NavLinks from './NavLinks';
+import MenuButton from './MenuButton';
 
 //This component renders the app nav bar. 
 //In desktop version, the component have navigation and authentication.
@@ -10,16 +11,17 @@ import NavLinks from './NavLinks';
 export default function NavBar() {
 
   return (
-    <section className='w-full h-20 hidden md:flex justify-between items-center z-20 px-10 bg-white border-b-2'>
+    <section className='w-full h-20 flex justify-between items-center p-4 md:px-10 bg-white border-b-2'>
       <Image
-        src={'/marineBroker/mbVLogo.png'}
+        src={'/marineBroker/logo.png'}
         width={110}
         height={100}
         quality={100}
         className='w-28'
         alt='Logo'
       />
-      <nav className='flex items-center gap-x-6 w-auto'>
+      <MenuButton />
+      <nav className='hidden md:flex items-center gap-x-6 w-auto'>
         <NavLinks />
         <Link href='https://app.marinebroker.com.ar/auth/login' className='border-b-2 border-primary text-primary flex justify-center items-center md:text-sm xl:text-lg font-semibold hover:scale-110 transition-all duration-300'>Ingresar</Link>
       </nav>

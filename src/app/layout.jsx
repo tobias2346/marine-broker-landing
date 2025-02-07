@@ -6,7 +6,7 @@ import { WppCircle } from '@/components';
 
 export const metadata = {
   title: "Marine Broker",
-  description: "Marine Broker, especialistas en seguros maritimos",
+  description: "Marine Broker, especialistas en seguros marítimos",
 };
 
 const roboto = Inter({

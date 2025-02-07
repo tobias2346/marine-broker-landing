@@ -1,11 +1,11 @@
 'use client'
 import React from 'react';
 
-const CommonTextArea = ({ name, onChange, value, title = '', minlength = 0, maxlength = 1000, showMaxlengthCounter = false, required = false, type = 'text', testId = '', placeHolder = 'Escribe aqui...', width = 'w-80', height = 'h-32 xl:h-44', titleColor = 'text-black' }) => {
+const CommonTextArea = ({ name, onChange, value, title = '', minlength = 0, maxlength = 1000, showMaxlengthCounter = false, required = false, type = 'text', testId = '', placeHolder = 'Escribe aqui...', width = 'w-80', height = 'h-28 md:h-32 xl:h-44', titleColor = 'text-black' }) => {
 
   return (
     <label className={` ${width} flex flex-col justify-center relative`}>
-      <div className={`text-xs 2xl:text-sm font-semibold flex justify-between w-full ${titleColor}`}>{title} </div>
+      <div className={`text-xs 2xl:text-sm font-semibold flex justify-between w-full ${titleColor}`}>{title} {showMaxlengthCounter && <span>{`${inputValue.length}/${maxlength}`}</span>}</div>
       <textarea
         onChange={onChange}
         type={type}

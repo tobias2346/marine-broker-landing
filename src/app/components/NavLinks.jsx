@@ -1,11 +1,8 @@
 'use client'
 import React from 'react'
-import { desktop_navLinks } from '@/utils';
-import { usePathname } from 'next/navigation';
+import { navLinks } from '@/utils';
 
 const NavLinks = () => {
-
-  const path = usePathname()
 
   const handleScroll = (e, target, offset = 0) => {
     e.preventDefault();
@@ -21,8 +18,7 @@ const NavLinks = () => {
   return (
     <>
       {
-        path === '/' &&
-        desktop_navLinks.map(item => (
+        navLinks.map(item => (
           <button key={item.title} className='md:text-xs xl:text-base font-semibold rounded hover:scale-110 hover:text-primary transition-all duration-300' onClick={(e) => { handleScroll(e, item.scroll, item.offset) }}>{item.title}</button>
         ))
       }
