@@ -24,7 +24,7 @@ const MobileDrawer = ({ setOpenDrawer, openDrawer }) => {
     <Drawer open={openDrawer} onClose={() => setOpenDrawer(false)}>
       <Box sx={{ width: 250 }} role="presentation" >
         <section className='w-full h-[100vh] flex flex-col justify-between items-center gap-y-4 py-5'>
-          <header className='w-full h-[10%] flex justify-end items-center px-4'>
+          <header className='w-full h-auto flex flex-col justify-end items-end px-4 gap-y-20'>
             <button onClick={() => setOpenDrawer(false)}>
               <Image
                 src={'/icons/close.png'}
@@ -34,19 +34,20 @@ const MobileDrawer = ({ setOpenDrawer, openDrawer }) => {
                 alt='Menu'
               />
             </button>
+            <nav className='h-auto w-full flex flex-col justify-start items-start gap-y-4'>
+              {
+                navLinks.map(item => (
+                  <div key={item.title} className='flex flex-col items-start w-full gap-y-2'>
+                    <button type='button' onClick={(e) => { handleScroll(e, item.scroll, item.offset) }}>
+                      <h4 className='text-base font-semibold'>{item.title}</h4>
+                    </button>
+                    <span className='w-full h-px bg-gray-400' ></span>
+                  </div>
+                ))
+              }
+            </nav>
           </header>
-          <nav className='h-[80%] w-full flex flex-col justify-start items-start px-3 gap-y-4'>
-            {
-              navLinks.map(item => (
-                <div key={item.title} className='flex flex-col items-start w-full gap-y-2'>
-                  <button type='button' onClick={(e) => { handleScroll(e, item.scroll, item.offset) }}>
-                    <h4 className='text-base font-semibold'>{item.title}</h4>
-                  </button>
-                  <span className='w-full h-px bg-gray-400' ></span>
-                </div>
-              ))
-            }
-          </nav>
+
           <Image
             src={'/marineBroker/logo.png'}
             width={120}
