@@ -6,7 +6,7 @@ import { WppCircle } from '@/components';
 
 export const metadata = {
   title: "Marine Broker",
-  description: "Marine Broker, especialistas en seguros maritimos",
+  description: "Marine Broker: expertos en seguros marítimos e industriales. Protegemos grandes riesgos con soluciones a medida y asesoramiento especializado en Argentina.",
 };
 
 const roboto = Inter({

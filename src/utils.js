@@ -2,6 +2,8 @@
 export const attendanceCards = [
   {
     company: 'Sancor',
+    companyAlt : 'Sancor',
+    link : 'https://www.sancorseguros.com.ar/',
     companyImg: 'https://natalfwk.gruposancorseguros.com/nf-institucional/3.0.1/doc/imgs/logo.svg',
     data: [
       {
@@ -43,7 +45,9 @@ export const attendanceCards = [
   //   ],
   // },
   {
-    company: 'Allianz',
+    company: 'La Holando',
+    companyAlt : 'La Holando',
+    link : 'https://www.laholando.com/',
     companyImg: '/logos/laHolando-con-fondo.jpg',
     data: [
       {
@@ -65,6 +69,8 @@ export const attendanceCards = [
   },
   {
     company: 'Prevencion Art',
+    link :  'https://www.prevencionart.com.ar/',
+    companyAlt : 'Prevencion',
     companyImg: 'https://www.prevencionart.com.ar/resources/ART_color.svg',
     data: [
       {
@@ -121,37 +127,29 @@ export const contactInputs = [
   {
     name: 'user_name',
     title: 'Nombre completo',
-    titleColor: 'text-white',
-    placeHolder: 'Escribe tu nombre completo',
-    type: 'text',
+    placeHolder: 'Escribe tu nombre',
     minlength: '1',
     maxlength: '30',
     required: true,
-    value: '',
     width: 'w-full',
-    titleColor: 'text-white',
   },
   {
     name: 'user_email',
     title: 'Email',
-    titleColor: 'text-white',
     placeHolder: 'example@email.com...',
     type: 'email',
     minlength: '8',
-    maxlength: '40',
+    maxlength: '48',
     required: true,
-    value: '',
     width: 'w-full',
-    titleColor: 'text-white',
   },
 ]
-
 //GENERAL
-export const desktop_navLinks = [
+export const navLinks = [
   {
     title: 'Útiles',
     scroll: '#attendance',
-    offset: 200
+    offset: 150
   },
   {
     title: 'Contacto',
@@ -164,33 +162,3 @@ export const desktop_navLinks = [
     offset: 100
   }
 ]
-
-//GENERAL
-export const mobile_navLinks = [
-  {
-    title: 'Útiles',
-    scroll: '#attendance',
-    offset: 0
-  },
-  {
-    title: 'Contacto',
-    scroll: '#contact',
-    offset: 0
-  },
-  {
-    title: 'Nosotros',
-    scroll: '#about',
-    offset: 0
-  }
-]
-
-export const ModalStyles = {
-  position: 'absolute',
-  top: '50%',
-  left: '50%',
-  transform: 'translate(-50%, -50%)',
-  width: 370,
-  bgcolor: 'background.paper',
-  boxShadow: 24,
-  p: 4,
-};
