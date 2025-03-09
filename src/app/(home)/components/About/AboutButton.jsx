@@ -13,7 +13,7 @@ const AboutButton = () => {
   };
 
   return (
-    <CustomButton action={handleScroll} title='Contactanos' colorType='primary'/>
+    <CustomButton action={handleScroll} title='Contactanos'/>
   )
 }
 

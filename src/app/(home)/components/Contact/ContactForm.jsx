@@ -48,7 +48,7 @@ const ContactForm = () => {
           required
         />
       </div>
-      <CustomButton type='submit' title={pending ? 'Enviando...' : 'Enviar mensaje'} colorType='primary' />
+      <CustomButton type='submit' title={pending ? 'Enviando...' : 'Enviar mensaje'} />
     </form>
   )
 }

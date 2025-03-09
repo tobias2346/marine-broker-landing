@@ -162,15 +162,3 @@ export const navLinks = [
     offset: 100
   }
 ]
-
-export const buttonsTypes = {
-  primary: "border-primary bg-primary text-white active:bg-primary",
-  primaryLight: "border-purple-200 bg-purple-100 text-primary hover:bg-purple-200 active:bg-purple-200",
-  secondary: "border-secondary bg-secondary text-black hover:bg-secondary active:bg-secondary",
-  secondaryLight: "border-yellow-200 bg-yellow-100 text-yellow-900 hover:bg-yellow-200 active:bg-yellow-100",
-  light: "border-gray-100 bg-white text-gray-800 hover:bg-gray-100 active:bg-gray-100",
-  dark: "border-black bg-black text-gray-200 hover:bg-gray-950 active:bg-black-500",
-  success: "border-green-200 bg-green-100 text-green-800 hover:bg-green-200 active:bg-green-200",
-  error: "border-red-200 bg-red-100 text-red-800 hover:bg-red-200 active:bg-red-200",
-  disabled: "border-gray-200 bg-gray-200 text-gray-600",
-}
