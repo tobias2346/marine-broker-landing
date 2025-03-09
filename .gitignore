@@ -41,6 +41,9 @@ next-env.d.ts
 
 #firebase
 /.firebase
-.firebase
+.firebase/
 
-.next/cache/
+#next
+.next/
+
+#node_modules
