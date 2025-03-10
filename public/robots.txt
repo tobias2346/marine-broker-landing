@@ -1,0 +1,6 @@
+# Permitir acceso a todos los motores de búsqueda
+User-agent: *
+Disallow:
+
+# Indicar la ubicación del sitemap
+Sitemap: https://www.marinebroker.com.ar/sitemap.xml
