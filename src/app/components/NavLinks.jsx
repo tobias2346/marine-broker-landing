@@ -13,7 +13,8 @@ const NavLinks = () => {
       top: offsetPosition,
       behavior: 'smooth',
     });
-  };
+  }; 
+  
 
   return (
     <>
