@@ -1,40 +1,48 @@
-import Image from 'next/image'
-import React from 'react'
-import { skills } from '@/utils'
+import Image from "next/image"
+import { skills } from "@/utils"
 
-//This component is responsible for displaying a group of skills that Marine Broker possesses.
+/**
+ * This component is responsible for displaying a group of skills that Marine Broker possesses.
+ */
 const Skills = () => {
-
   return (
-    <section className='w-full h-auto flex flex-col justify-center items-center bg-gray-200 px-8 py-12 md:py-24 gap-y-8'>
-      <Image
-        src={'/marineBroker/TitleMarineBrokersBlack.png'}
-        width={600}
-        height={100}
-        alt='Skills main image'
-        className='w-101 md:w-99 2xl:w-101'
-      />
-      <div className='h-auto w-full 2xl:w-5/6 flex justify-around md:items-center flex-wrap 2xl:flex-nowrap ' >
-        {
-          skills.map(({ imgSrc, title, description, alt, id }) => (
-            <article key={id} className='w-full md:w-2/5 xl:w-1/4 h-60 flex flex-col items-center gap-y-2'>
-              <div className='w-24 h-24 lg:w-32 lg:h-32 bg-gray-300 shadow rounded-full flex justify-center items-center'>
+    <section className="w-full flex justify-center items-center py-12 px-4 bg-gradient-to-b from-gray-100 to-gray-300">
+      <div className="w-11/12 md:w-5/6 xl:w-4/5 2xl:w-3/4 flex flex-col items-center gap-y-12 md:gap-y-16">
+        <Image
+          src="/marineBroker/TitleMarineBrokersBlack.png"
+          width={600}
+          height={100}
+          alt="Marine Brokers"
+          className="w-full md:max-w-xl xl:max-w-2xl"
+          priority
+        />
+        <div className="w-full flex justify-around flex-wrap items-center gap-y-4">
+          {
+            skills.map(({ imgSrc, title, description, alt, id }) => <article
+              key={id}
+              className="w-11/12 md:w-2/5 xl:w-[23%] md:h-72 xl:h-80 flex flex-col items-center text-center p-4 bg-white rounded-lg shadow-md border border-gray-100 transition-all duration-300 hover:shadow-lg hover:border-primary/20 group gap-y-2"
+            >
+              <div className="w-20 h-20 md:w-24 md:h-24 bg-gray-100 rounded-full flex items-center justify-center shadow-sm group-hover:bg-primary/10 duration-300">
                 <Image
-                  src={imgSrc}
+                  src={imgSrc || "/placeholder.svg"}
                   width={60}
                   height={60}
                   alt={alt}
-                  className='w-1/2'
+                  className="w-1/2 transition-transform duration-300 group-hover:scale-110"
                 />
               </div>
-              <h4 className='text-center font-semibold text-base 2xl:text-lg'>{title}</h4>
-              <p className='text-center text-gray-800 font-semibold text-xs 2xl:text-sm md:mx-2'>{description}</p>
+              <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary duration-300">
+                {title}
+              </h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{description}</p>
             </article>
-          ))
-        }
+            )
+          }
+        </div>
       </div>
     </section>
   )
 }
 
 export default Skills
+

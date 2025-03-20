@@ -1,35 +1,47 @@
-import Image from 'next/image'
-import React from 'react'
-import Link from 'next/link';
+import Image from "next/image"
+import Link from "next/link"
+import { ExternalLink } from "lucide-react"
 
-const AttendenceCard = ({ company, companyAlt, link, companyImg, data }) => {
-
+const AttendanceCard = ({ companyAlt, link, companyImg, data }) => {
   return (
-    <button type='button' key={company} className='w-72 md:w-2/5 lg:w-80 xl:w-72 2xl:w-80 h-96 lg:h-97 2xl:h-98 gap-4 flex flex-col justify-center items-center p-6 bg-white shadow-lg shadow-slate-300 rounded-sm hover:shadow-xl hover:shadow-slate-400 transition-all duration-300'>
-      <header className='flex justify-center items-center h-2/6 w-full rounded-sm shadow-md'>
-        <Image
-          src={companyImg}
-          alt={companyAlt}
-          width={20}
-          height={100}
-          className='w-1/2'
-        />
-      </header>
-      <article className='w-full flex flex-col h-3/6 gap-y-3'>
-        {
-          data.map(({title, subtitle}) =>
-            <div className='flex flex-col items-center w-full h-auto font-medium' key={subtitle}>
-              <h3 className='text-xs lg:text-xs 2xl:text-sm'>{title}</h3>
-              <h6 className='text-sm lg:text-base 2xl:text-lg font-semibold'>{subtitle}</h6>
-            </div>
-          )
-        }
-      </article>
-      <Link target='blank' href={link} className='ring-0 bg-primary text-white transition-all duration-300 text-sm font-semibold py-3 px-6 hover:scale-105 rounded-sm'>
-        Contactar compañía
-      </Link>
-    </button>
+    <div className="w-full max-w-xs flex flex-col bg-white rounded-lg shadow-md border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-primary/20">
+      {/* Card Header with Company Logo */}
+      <div className="p-6 flex justify-center items-center border-b border-gray-100 bg-white">
+        <div className="relative h-16 w-full flex items-center justify-center">
+          <Image
+            src={companyImg || "/placeholder.svg"}
+            alt={companyAlt}
+            width={150}
+            height={60}
+            className="object-contain max-h-16"
+          />
+        </div>
+      </div>
+
+      {/* Card Content with Contact Information */}
+      <div className="flex-grow p-6 flex flex-col gap-y-4">
+        {data.map(({ title, subtitle }) => (
+          <div className="flex flex-col items-center text-center" key={subtitle}>
+            <h3 className="text-xs text-gray-500 mb-1">{title}</h3>
+            <p className="text-lg font-semibold text-gray-900">{subtitle}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Card Footer with Contact Button */}
+      <div className="p-6 pt-2 flex justify-center">
+        <Link
+          href={link}
+          target="_blank"
+          className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-primary text-white font-medium rounded-md transition-all duration-300 hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2"
+        >
+          Contactar compañía
+          <ExternalLink size={16} />
+        </Link>
+      </div>
+    </div>
   )
 }
 
-export default AttendenceCard;
+export default AttendanceCard
+
