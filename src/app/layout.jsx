@@ -17,6 +17,7 @@ const roboto = Inter({
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <link rel="icon" href="/favicon.ico" sizes="any" />
       <body className={roboto.className} >
         <Toaster richColors position="bottom-center" />
         <div className="fixed right-5 bottom-5 z-40">
