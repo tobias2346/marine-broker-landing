@@ -34,7 +34,7 @@ const Home = () => {
 
   return (
     <section
-      className="w-full h-[100vh] flex flex-col justify-start items-center relative overflow-hidden bg-[#0B0814]"
+      className="w-full h-[100vh] flex flex-col justify-start items-center relative overflow-hidden"
       id="home"
     >
       <div
@@ -49,7 +49,7 @@ const Home = () => {
           priority
         />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/50 z-0"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/40 z-0"></div>
       <header className="z-10 h-full w-full max-w-7xl mx-auto px-4 md:px-6 flex flex-col justify-center items-center">
         <motion.div
           className="text-center space-y-6"
