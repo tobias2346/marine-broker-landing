@@ -22,25 +22,11 @@ const Mapa = () => {
           </div>
           <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-100 flex items-center gap-3 h-24 w-full md:w-1/3">
             <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-              <Phone size={20} className="text-primary" />
-            </div>
-            <div>
-              <p className="text-sm text-gray-500">Teléfono</p>
-              <h3 className="font-semibold text-gray-900">
-                <a href="tel:2233000182" className="hover:text-primary transition-colors">
-                  223 3000 182
-                </a>
-              </h3>
-            </div>
-          </div>
-          <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-100 flex items-center gap-3 h-24 w-full md:w-1/3">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
               <Navigation size={20} className="text-primary" />
             </div>
             <div>
               <p className="text-sm text-gray-500">Horario de atención</p>
-              <h3 className="font-semibold text-gray-900">Lun - Vie: 9:00 - 18:00</h3>
-              <p className="text-sm text-gray-600">Sábados: Cerrado</p>
+              <h3 className="font-semibold text-gray-900">Lun - Vie: 8:00 - 17:00</h3>
             </div>
           </div>
         </div>

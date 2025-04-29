@@ -1,11 +1,12 @@
 import Image from "next/image"
 import { WppCircle } from "@/components"
-import { Mail, MapPin, Phone } from "lucide-react"
+import { Mail, MapPin } from "lucide-react"
 import Link from "next/link"
 
-//Render the app footer.
+/**
+ * Renders the app footer with contact information, office location, and credits.
+ */
 const Footer = () => {
-
   return (
     <footer className="w-full text-white bg-[#0B0814] px-16">
       <div className="max-w-7xl mx-auto md:px-6 py-10">
@@ -37,12 +38,6 @@ const Footer = () => {
                   <h6 className="text-sm font-semibold">Leandro N. Alem 3463</h6>
                   <p className="text-xs text-gray-300">Mar del Plata, Buenos Aires</p>
                 </div>
-              </div>
-              <div className="flex items-center gap-2 text-gray-200">
-                <Phone size={16} className="text-primary/80" />
-                <a href="tel:2233000182" className="text-sm hover:text-primary transition-colors">
-                  223 3000 182
-                </a>
               </div>
             </div>
           </div>
@@ -104,3 +99,4 @@ const Footer = () => {
 }
 
 export default Footer
+
