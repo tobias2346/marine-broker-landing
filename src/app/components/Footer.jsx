@@ -83,7 +83,7 @@ const Footer = () => {
               </Link>
               <span className="mx-1">y</span>
               <Link
-                href="https://www.linkedin.com/in/fernando-mancini"
+                href="https://www.linkedin.com/in/juan-fernando-mancini-812959184"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-200 hover:text-primary transition-colors mx-1 underline underline-offset-4 decoration-primary"
