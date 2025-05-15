@@ -41,9 +41,9 @@ const Home = () => {
         className="absolute inset-0 w-full h-full"
       >
         <Image
-          src="/backGrounds/puerto.jpg"
+          src="/backGrounds/puertoB.jpeg"
           fill
-          className="object-cover scale-110"
+          className="object-cover"
           alt="Puerto marítimo"
           quality={100}
           priority
