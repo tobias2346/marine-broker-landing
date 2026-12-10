@@ -1,67 +1,60 @@
 'use client'
-import React, { useActionState, useEffect } from 'react'
-import { CustomButton, CommonInput } from '@/components'
-import CommonTextArea from '@/components/common/CommonTextArea';
+import { useActionState, useEffect } from 'react'
 import { contactInputs } from '@/utils'
 import { toast } from 'sonner';
 import { contact } from '@/app/client/formClientActions';
 
+const fieldClass = 'w-full border border-[#8A99A8] px-3 font-normal focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30'
+
 /**
- * @function Contact - This component is responsible for displaying a contact section with a form and email sending functionality using the EmailJS library.
- * The function sends the data entered by the user to Marine Broker's email.
- * It checks if the user has sent more than 3 emails per day using cookies, preventing spam.
- * The function provides feedback via toast notifications. 
+ * Sends the form data to Marine Broker's email with EmailJS.
+ * Limits sending to 3 emails per day using cookies and shows toast feedback.
  */
 const ContactForm = () => {
-
   const [data, formAction, pending] = useActionState(contact, { status: false, message: '' })
 
   useEffect(() => {
-    if (data.status) {
-      let { status, message } = data;
-      switch (status) {
-        case 200:
-          toast.success(message)
-          break;
-        case 401:
-          toast.warning(message)
-          break;
-        default: toast.error(message)
-          break;
-      }
-    }
+    if (!data.status) return
+    const { status, message } = data
+    if (status === 200) toast.success(message)
+    else if (status === 401) toast.warning(message)
+    else toast.error(message)
   }, [data])
 
   return (
-    <form action={formAction} className="space-y-6 flex flex-col justify-around">
-      <div className="flex flex-col md:flex-row gap-4 md:gap-6">
-        {
-          contactInputs.map(({ name, title, placeHolder, type }) => <label key={name} className='w-full md:w-1/2 flex flex-col justify-center relative'>
-            <div className='text-xs 2xl:text-sm font-semibold flex justify-between w-full'>{title}</div>
-            <input
-              name={name}
-              required
-              placeholder={placeHolder}
-              type={type}
-              className='w-full h-12 text-xs px-2 xl:text-sm rounded border border-gray-300 focus-within:border-gray-300 focus:border-gray-300'
-            />
-          </label>
-          )
-        }
-      </div>
-      <div className="w-full">
-        <CommonTextArea
-          title="Mensaje"
+    <form action={formAction} className="flex flex-col gap-4">
+      {contactInputs.map(({ name, title, placeHolder, type, minlength, maxlength }) => (
+        <label key={name} className="flex flex-col gap-1.5 font-semibold">
+          {title}
+          <input
+            name={name}
+            type={type || 'text'}
+            required
+            minLength={minlength}
+            maxLength={maxlength}
+            placeholder={placeHolder}
+            className={`${fieldClass} h-12`}
+          />
+        </label>
+      ))}
+      <label className="flex flex-col gap-1.5 font-semibold">
+        Mensaje
+        <textarea
           name="message"
-          width="w-full"
-          type="text"
-          placeHolder="Escriba aquí su mensaje..."
-          minlength="10"
-          maxlength="500"
           required
-        />
-      </div>
-      <CustomButton type='submit' title={pending ? 'Enviando...' : 'Enviar mensaje'} />
+          minLength={10}
+          maxLength={500}
+          placeholder="Escriba aquí su mensaje..."
+          className={`${fieldClass} h-32 py-3`}
+        ></textarea>
+      </label>
+      <button
+        type="submit"
+        disabled={pending}
+        className="h-[52px] bg-primary font-semibold text-white transition-colors hover:bg-primary/90 disabled:opacity-70"
+      >
+        {pending ? 'Enviando...' : 'Enviar mensaje'}
+      </button>
     </form>
   )
 }

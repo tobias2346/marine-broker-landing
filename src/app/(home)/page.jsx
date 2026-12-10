@@ -1,17 +1,15 @@
 import React from 'react'
-import { Home, Attendance, Contact, About, Skills, Mapa } from '@/app/(home)'
+import { Home, Attendance, Contact, About, Skills } from '@/app/(home)'
 
 const MainPage = () => {
-
   return (
-    <section className='w-full h-auto flex flex-col items-center gap-y-48'>
+    <div className='flex w-full flex-col bg-gray-100 text-gray-900'>
       <Home />
       <About />
       <Skills />
       <Contact />
-      <Mapa />
       <Attendance />
-    </section>
+    </div>
   )
 }
 

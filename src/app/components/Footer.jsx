@@ -68,29 +68,9 @@ const Footer = () => {
                 alt="Logo Marine Brokers"
                 className="w-9"
               />
-              <p className="ml-3 text-xs text-gray-400">© 2025 Marine Brokers. Todos los derechos reservados.</p>
+              <p className="ml-3 text-xs text-gray-400">© 2026 Marine Brokers. Todos los derechos reservados.</p>
             </div>
-            <div className="flex flex-col md:flex-row items-center text-xs gap-2 text-gray-400">
-              <span>Desarrollado por</span>
-              <span className="mx-2 hidden md:block">|</span>
-              <Link
-                href="https://www.linkedin.com/in/tobias-belfiore-26baa8271/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-200 hover:text-primary transition-colors mx-1 underline underline-offset-4 decoration-primary"
-              >
-                Tobias Belfiore
-              </Link>
-              <span className="mx-1">y</span>
-              <Link
-                href="https://www.linkedin.com/in/juan-fernando-mancini-812959184"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-200 hover:text-primary transition-colors mx-1 underline underline-offset-4 decoration-primary"
-              >
-                Fernando Mancini
-              </Link>
-            </div>
+        
           </div>
         </div>
       </div>

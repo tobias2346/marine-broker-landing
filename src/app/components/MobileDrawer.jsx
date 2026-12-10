@@ -1,6 +1,7 @@
 'use client'
 import Image from 'next/image';
 import { navLinks } from '@/utils';
+import { scrollToSection } from '@/lib/utils';
 import {
   Sheet,
   SheetContent,
@@ -12,25 +13,14 @@ import {
 //This component renders a drawer for navigation and authentication of the app, only in the mobile version.
 const MobileDrawer = () => {
 
-  const handleScroll = (e, target, offset = 0) => {
-    e.preventDefault();
-    const element = document.querySelector(target);
-    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-    const offsetPosition = elementPosition - offset;
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: 'smooth',
-    });
-  };
-
   return (
     <Sheet>
-      <SheetTrigger>
+      <SheetTrigger className='inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-primary/10' aria-label='Abrir menú'>
         <Image
           src={'/icons/menu.png'}
           alt='Abrir menú'
           width={25}
-          className='h-auto w-7'
+          className='h-auto w-6'
           height={100}
         />
       </SheetTrigger>
@@ -40,7 +30,7 @@ const MobileDrawer = () => {
             {
               navLinks.map(item => (
                 <div key={item.title} className='flex flex-col items-start w-full gap-y-2'>
-                  <button type='button' onClick={(e) => { handleScroll(e, item.scroll, item.offset) }}>
+                  <button type='button' onClick={(e) => scrollToSection(e, item.scroll)}>
                     <h4 className='text-base font-semibold'>{item.title}</h4>
                   </button>
                   <span className='w-full h-px bg-gray-400' ></span>

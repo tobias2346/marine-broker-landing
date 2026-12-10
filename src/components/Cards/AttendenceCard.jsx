@@ -1,50 +1,75 @@
 import Image from "next/image"
-import Link from "next/link"
-import { ExternalLink } from "lucide-react"
+import { Phone } from "lucide-react"
 
-const AttendanceCard = ({ companyAlt, link, companyImg, data }) => {
+/**
+ * Ensures the label ends with a single colon.
+ * "Asistencia automotor"  -> "Asistencia automotor:"
+ * "Emergencias ART: "     -> "Emergencias ART:"
+ */
+const formatLabel = (label) => {
+  const text = label.trim()
+  return text.endsWith(":") ? text : `${text}:`
+}
+
+/**
+ * Builds the link for a contact number: WhatsApp chat or phone call.
+ * WhatsApp in Argentina uses the 549 prefix + area code + number.
+ */
+const getContactHref = (number, isWhatsApp) => {
+  const digits = number.replace(/\D/g, "")
+  return isWhatsApp ? `https://wa.me/549${digits}` : `tel:${digits}`
+}
+
+/**
+ * Insurer card: company logo and name, plus its emergency and contact numbers.
+ * The name is always shown as text, even if the logo fails to load.
+ * Each number shows a phone or WhatsApp icon and is a link, so on mobile it opens the call or WhatsApp directly.
+ */
+const AttendanceCard = ({ company, companyAlt, companyImg, data }) => {
   return (
-    <div className="w-full max-w-xs flex flex-col bg-white rounded-lg shadow-md border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-primary/20">
-      {/* Card Header with Company Logo */}
-      <div className="p-6 flex justify-center items-center border-b border-gray-100 bg-white">
-        <div className="relative h-16 w-full flex items-center justify-center">
-          <Image
-            src={companyImg || "/placeholder.svg"}
-            alt={companyAlt}
-            width={150}
-            height={60}
-            // Los SVG remotos se sirven tal cual (Next no optimiza SVG)
-            unoptimized={companyImg?.endsWith(".svg")}
-            className="object-contain max-h-16"
-          />
-        </div>
-      </div>
+    <article className="rounded-2xl bg-white p-6">
+      <Image
+        src={companyImg}
+        alt={companyAlt}
+        width={160}
+        height={56}
+        className="h-14 w-auto max-w-full object-contain"
+      />
+      <h3 className="mb-4 mt-3 text-xl font-bold text-gray-900">{company}</h3>
 
-      {/* Card Content with Contact Information */}
-      <div className="flex-grow p-6 flex flex-col gap-y-4">
-        {data.map(({ title, subtitle }) => (
-          <div className="flex flex-col items-center text-center" key={subtitle}>
-            <h3 className="text-xs text-gray-500 mb-1">{title}</h3>
-            <p className="text-lg font-semibold text-gray-900">{subtitle}</p>
-          </div>
-        ))}
-      </div>
+      <dl className="flex flex-col gap-3">
+        {data.map(({ title: label, subtitle: number, logo }) => {
+          const isWhatsApp = logo?.includes("whatsapp")
 
-      {/* Card Footer with Contact Button */}
-      <div className="p-6 pt-2 flex justify-center">
-        <Link
-          href={link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-primary text-white font-medium rounded-md transition-all duration-300 hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2"
-        >
-          Contactar compañía
-          <ExternalLink size={16} />
-        </Link>
-      </div>
-    </div>
+          return (
+            <div key={number} className="flex items-center gap-3">
+              {/* Icon: WhatsApp logo for chats, phone for calls */}
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10" aria-hidden="true">
+                {isWhatsApp ? (
+                  <Image src="/brands/whatsapp.png" alt="" width={20} height={20} className="h-5 w-5" />
+                ) : (
+                  <Phone size={18} className="text-primary" />
+                )}
+              </span>
+              <div>
+                <dt className="text-sm text-gray-600">{formatLabel(label)}</dt>
+                <dd>
+                  <a
+                    href={getContactHref(number, isWhatsApp)}
+                    target={isWhatsApp ? "_blank" : undefined}
+                    rel={isWhatsApp ? "noopener noreferrer" : undefined}
+                    className="text-lg font-semibold text-gray-900 hover:text-primary"
+                  >
+                    {number}
+                  </a>
+                </dd>
+              </div>
+            </div>
+          )
+        })}
+      </dl>
+    </article>
   )
 }
 
 export default AttendanceCard
-

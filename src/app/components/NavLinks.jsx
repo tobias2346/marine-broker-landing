@@ -1,30 +1,20 @@
 'use client'
-import React from 'react'
 import { navLinks } from '@/utils';
+import { scrollToSection } from '@/lib/utils';
 
-const NavLinks = () => {
-
-  const handleScroll = (e, target, offset = 0) => {
-    e.preventDefault();
-    const element = document.querySelector(target);
-    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-    const offsetPosition = elementPosition - offset;
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: 'smooth',
-    });
-  }; 
-  
-
-  return (
-    <>
-      {
-        navLinks.map(item => (
-          <button key={item.title} className='md:text-xs xl:text-base font-semibold rounded hover:scale-110 hover:text-primary transition-all duration-300' onClick={(e) => { handleScroll(e, item.scroll, item.offset) }}>{item.title}</button>
-        ))
-      }
-    </>
-  )
-}
+const NavLinks = () => (
+  <>
+    {navLinks.map(item => (
+      <a
+        key={item.title}
+        href={item.scroll}
+        onClick={(e) => scrollToSection(e, item.scroll)}
+        className='inline-flex min-h-11 items-center rounded-full px-4 font-semibold text-gray-700 transition-colors duration-200 hover:bg-primary/10 hover:text-primary'
+      >
+        {item.title}
+      </a>
+    ))}
+  </>
+)
 
 export default NavLinks

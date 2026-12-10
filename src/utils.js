@@ -2,9 +2,9 @@
 export const attendanceCards = [
   {
     company: 'Sancor',
-    companyAlt : 'Sancor',
+    companyAlt : 'Logo de Sancor Seguros',
     link : 'https://www.sancorseguros.com.ar/',
-    companyImg: 'https://natalfwk.gruposancorseguros.com/nf-institucional/3.0.1/doc/imgs/logo.svg',
+    companyImg: '/logos/sancor-con-fondo.png',
     data: [
       {
         logo: '/icons/phone.png',
@@ -46,7 +46,7 @@ export const attendanceCards = [
   // },
   {
     company: 'La Holando',
-    companyAlt : 'La Holando',
+    companyAlt : 'Logo de La Holando Sudamericana',
     link : 'https://www.laholando.com/',
     companyImg: '/logos/laHolando-con-fondo.jpg',
     data: [
@@ -63,15 +63,15 @@ export const attendanceCards = [
       {
         logo: '/icons/phone.png',
         title: 'Teléfono:',
-        subtitle: '4321-7600'
+        subtitle: '011 4321-7600'
       }
     ],
   },
   {
     company: 'Prevencion Art',
     link :  'https://www.prevencionart.com.ar/',
-    companyAlt : 'Prevencion',
-    companyImg: 'https://www.prevencionart.com.ar/resources/ART_color.svg',
+    companyAlt : 'Logo de Prevención ART',
+    companyImg: '/logos/prevencion.png',
     data: [
       {
         logo: '/icons/phone.png',
@@ -97,28 +97,28 @@ export const skills = [
     imgSrc: '/icons/insurance.png',
     title: 'Asegurados',
     description: 'Nuestros clientes cuentan con un servicio personalizado y especializado lo cual genera relaciones de largo plazo',
-    alt: 'Chat image',
+    alt: 'Ícono de atención personalizada a asegurados',
     id: 0
   },
   {
     imgSrc: '/icons/administrative.png',
     title: 'Administración de riesgos',
     description: 'Nos ocupamos de la cotización, comparación, contratación, actualización y renovación de tus pólizas',
-    alt: 'Skills image',
+    alt: 'Ícono de administración de riesgos y pólizas',
     id: 1
   },
   {
     imgSrc: '/icons/innovation.png',
     title: 'Innovación',
     description: 'Contamos con un innovador sistema de gestión de pólizas con un rápido acceso en la misma página',
-    alt: 'Graphic image',
+    alt: 'Ícono de innovación en gestión de pólizas',
     id: 2
   },
   {
     imgSrc: '/icons/academic.png',
     title: 'Capacitación y asesoramiento',
     description: 'Mediante unos simples pasos visualizarás todas tus pólizas y las podrás descargar y compartir ',
-    alt: 'Tools image',
+    alt: 'Ícono de capacitación y asesoramiento en seguros',
     id: 3
   }
 ]
