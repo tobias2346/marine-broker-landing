@@ -12,7 +12,7 @@ const Skills = () => {
           src="/marineBroker/TitleMarineBrokersBlack.png"
           width={600}
           height={100}
-          alt="Marine Brokers"
+          alt="Marine Broker – broker de seguros marítimos"
           className="w-full md:max-w-xl xl:max-w-2xl"
           priority
         />

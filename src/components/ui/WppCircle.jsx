@@ -19,7 +19,6 @@ const WppCircle = ({ className }) => {
         width={35}
         height={100}
         priority={true}
-        quality={100}
         alt="wppLogo"
       />
     </a>

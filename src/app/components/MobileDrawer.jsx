@@ -28,7 +28,7 @@ const MobileDrawer = () => {
       <SheetTrigger>
         <Image
           src={'/icons/menu.png'}
-          alt='menu'
+          alt='Abrir menú'
           width={25}
           className='h-auto w-7'
           height={100}

@@ -13,6 +13,8 @@ const AttendanceCard = ({ companyAlt, link, companyImg, data }) => {
             alt={companyAlt}
             width={150}
             height={60}
+            // Los SVG remotos se sirven tal cual (Next no optimiza SVG)
+            unoptimized={companyImg?.endsWith(".svg")}
             className="object-contain max-h-16"
           />
         </div>
@@ -33,6 +35,7 @@ const AttendanceCard = ({ companyAlt, link, companyImg, data }) => {
         <Link
           href={link}
           target="_blank"
+          rel="noopener noreferrer"
           className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-primary text-white font-medium rounded-md transition-all duration-300 hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2"
         >
           Contactar compañía

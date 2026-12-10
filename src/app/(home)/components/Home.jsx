@@ -1,5 +1,4 @@
 "use client"
-import { useEffect, useState } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
 
@@ -8,18 +7,6 @@ import { motion } from "framer-motion"
  */
 const Home = () => {
   
-  const [scrollY, setScrollY] = useState(0)
-
-  // Handle parallax effect on scroll
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY)
-    }
-
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
-
   // Smooth scroll to the next section
   const handleScroll = (e, target, offset = 0) => {
     e.preventDefault();
@@ -44,8 +31,7 @@ const Home = () => {
           src="/backGrounds/puertoB.jpeg"
           fill
           className="object-cover"
-          alt="Puerto marítimo"
-          quality={100}
+          alt="Puerto marítimo con buques de carga – seguros marítimos Marine Broker"
           priority
         />
       </div>
