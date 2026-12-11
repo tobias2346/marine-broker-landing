@@ -1,30 +1,35 @@
 import Image from 'next/image';
-import React from 'react'
 import Link from 'next/link';
 import NavLinks from './NavLinks';
 import MenuButton from './MenuButton';
+import { UserRound } from 'lucide-react';
 
-//This component renders the app nav bar. 
-//In desktop version, the component have navigation and authentication.
-//In mobile versions, the component have authentication and a button to render a drawer
-
+// Floating pill navbar, fixed to the top while scrolling.
+// Desktop: links + "Ingresar". Mobile: "Ingresar" + drawer (MenuButton).
 export default function NavBar() {
-
   return (
-    <header className='w-full h-20 flex justify-between items-center p-4 md:px-10 bg-white border-b-2'>
-      <Image
-        src={'/marineBroker/logo.png'}
-        width={110}
-        height={100}
-        className='w-28'
-        alt='Marine Broker – logo'
-        priority
-      />
-      <MenuButton />
-      <nav className='hidden md:flex items-center gap-x-6 w-auto'>
-        <NavLinks />
-        <Link href='https://app.marinebroker.com.ar/auth/login' className='border-b-2 border-primary text-primary flex justify-center items-center text-base xl:text-lg font-semibold hover:scale-110 transition-all duration-300'>Ingresar</Link>
-      </nav>
+    <header className='sticky top-0 z-30 w-full bg-gray-100 px-4 py-3 md:px-[6%] md:py-4'>
+      <div className='mx-auto flex max-w-[1200px] items-center justify-between gap-3 rounded-full bg-white py-2 pl-5 pr-2 shadow-[0_6px_24px_rgba(85,24,160,0.12)] md:pl-7'>
+        <Image
+          src='/marineBroker/logo.png'
+          width={112}
+          height={51}
+          className='h-auto w-[88px] md:w-28'
+          alt='Marine Broker – logo'
+          priority
+        />
+        <MenuButton />
+        <nav aria-label='Principal' className='hidden items-center gap-1 md:flex'>
+          <NavLinks />
+          <Link
+            href='https://app.marinebroker.com.ar/auth/login'
+            className='ml-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 font-semibold text-white transition-colors duration-200 hover:bg-secondary hover:text-gray-900'
+          >
+            <UserRound size={18} aria-hidden='true' />
+            Ingresar
+          </Link>
+        </nav>
+      </div>
     </header>
   )
 }

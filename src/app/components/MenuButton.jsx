@@ -1,14 +1,19 @@
 'use client'
-import React from 'react'
 import MobileDrawer from '@/app/components/MobileDrawer';
 import Link from 'next/link';
+import { UserRound } from 'lucide-react';
 
 export default function MenuButton() {
-
   return (
-    <div className='flex md:hidden items-center gap-x-4'>
-      <Link href='https://app.marinebroker.com.ar/auth/login' className='border-b-2 border-primary text-primary flex justify-center items-center md:text-sm xl:text-lg font-semibold hover:scale-110 transition-all duration-300'>Ingresar</Link>
-      <MobileDrawer/>
+    <div className='flex items-center gap-1 md:hidden'>
+      <Link
+        href='https://app.marinebroker.com.ar/auth/login'
+        className='inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-secondary hover:text-gray-900'
+      >
+        <UserRound size={16} aria-hidden='true' />
+        Ingresar
+      </Link>
+      <MobileDrawer />
     </div>
   )
 }
