@@ -27,10 +27,10 @@ const Home = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
-        <h1 className="text-[3.25rem] font-extrabold leading-[0.95] md:text-8xl">
-          MARINE <span className="text-secondary">BROKER</span>
+        <h1 className="text-[3.25rem] font-bold leading-[0.95] md:text-8xl">
+          MARINE <span className="text-primary">BROKER</span>
         </h1>
-        <h2 className="mt-5 text-xl font-semibold md:text-[1.75rem]">
+        <h2 className="mt-5 text-xl font-semibold md:text-[1.75rem] text-secondary">
           Especialistas en seguros marítimos
         </h2>
         <p className="mt-4 text-base leading-relaxed text-white/90 md:text-lg">
@@ -41,7 +41,7 @@ const Home = () => {
           <a
             href="#contact"
             onClick={(e) => scrollToSection(e, "#contact")}
-            className="rounded-full bg-secondary px-7 py-3.5 font-semibold text-gray-900 transition-colors hover:bg-white"
+            className="rounded-full bg-primary px-7 py-3.5 font-semibold text-white transition-colors hover:bg-secondary"
           >
             Contactanos
           </a>
